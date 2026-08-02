@@ -1,5 +1,6 @@
 import requests
 from datetime import datetime
+import os
 
 API_KEY = "93a9165f3300fb65ddcb4c14bd1e7290053287855a0a7affcaee55b6d3bec0a0"
 
@@ -30,7 +31,6 @@ def search_google(query):
         "api_key": API_KEY,
         "num": 10
     }
-
     response = requests.get(url, params=params)
     return response.json()
 
@@ -38,10 +38,15 @@ html_content = f"""
 <html>
 <head>
 <title>Miami Business Leads</title>
+<style>
+body {{ font-family: Arial; }}
+h2 {{ color: #2c3e50; }}
+li {{ margin-bottom: 5px; }}
+</style>
 </head>
 <body>
 <h1>Miami Rental Business Prospects</h1>
-<p>Generated: {datetime.now()}</p>
+<p>Updated: {datetime.now()}</p>
 """
 
 for category, query in CATEGORIES.items():
@@ -64,9 +69,15 @@ for category, query in CATEGORIES.items():
 
 html_content += "</body></html>"
 
-filename = "miami_google_prospects.html"
-
-with open(filename, "w", encoding="utf-8") as f:
+# Write index.html
+with open("index.html", "w", encoding="utf-8") as f:
     f.write(html_content)
 
-print(f"\n✅ File created: {filename}")
+print("✅ HTML generated.")
+
+# Git auto push
+os.system("git add .")
+os.system(f'git commit -m "update leads {datetime.now()}"')
+os.system("git push")
+
+print("✅ Changes pushed to GitHub.")
