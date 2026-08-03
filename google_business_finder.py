@@ -2,7 +2,12 @@ import requests
 from datetime import datetime
 import os
 
-API_KEY = "93a9165f3300fb65ddcb4c14bd1e7290053287855a0a7affcaee55b6d3bec0a0"
+
+
+API_KEY = os.getenv("SERPAPI_KEY")
+
+if not API_KEY:
+    raise ValueError("SERPAPI_KEY environment variable not set.")
 
 CATEGORIES = {
     "Property Management": "property management Miami",
